@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" width="360" height="320">
+  <defs>
+    <linearGradient id="roseCover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C87D7B"/>
+      <stop offset="100%" stop-color="#7B3538"/>
+    </linearGradient>
+    <linearGradient id="creamCover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6E7D0"/>
+      <stop offset="100%" stop-color="#D4B792"/>
+    </linearGradient>
+    <linearGradient id="silkRibbon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9E2A35"/>
+      <stop offset="100%" stop-color="#5E151D"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="180" cy="278" rx="135" ry="18" fill="#5A2F2A" opacity="0.16"/>
+
+  <!-- Bottom blush-rose volume -->
+  <path d="M54 206 L194 256 L308 206 L172 162 Z" fill="url(#roseCover)" stroke="#38201E" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M54 206 L54 234 L194 282 L194 256 Z" fill="#6E2B2F" stroke="#38201E" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M194 256 L308 206 L308 232 L194 282 Z" fill="#FAF0DA" stroke="#38201E" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M198 263 L304 215 M198 271 L304 223" stroke="#A67D62" stroke-width="1"/>
+
+  <!-- Top cream poetry volume -->
+  <path d="M70 162 L196 206 L296 162 L172 124 Z" fill="url(#creamCover)" stroke="#38201E" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M70 162 L70 186 L196 228 L196 206 Z" fill="#C4A076" stroke="#38201E" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M196 206 L296 162 L296 184 L196 228 Z" fill="#FAF0DA" stroke="#38201E" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M96 154 L194 188 L272 156 L174 128 Z" fill="none" stroke="#B88A44" stroke-width="1.2"/>
+
+  <!-- Crimson silk ribbon wrapping the pair -->
+  <path d="M126 142 L238 186 L238 266 L220 274 L220 194 L108 150 Z" fill="url(#silkRibbon)" stroke="#381014" stroke-width="1.6"/>
+  <!-- Ribbon bow -->
+  <g transform="translate(172 162)">
+    <path d="M0 0 Q-32 -22 -38 -2 Q-26 14 0 0 Z" fill="url(#silkRibbon)" stroke="#381014" stroke-width="1.6"/>
+    <path d="M0 0 Q32 -22 38 -2 Q26 14 0 0 Z" fill="url(#silkRibbon)" stroke="#381014" stroke-width="1.6"/>
+    <circle cx="0" cy="0" r="6" fill="#7B1D26" stroke="#381014" stroke-width="1.5"/>
+  </g>
+
+  <!-- Sealed Parchment Love Letter propped behind -->
+  <g transform="translate(116 62) rotate(-7)">
+    <rect x="0" y="0" width="128" height="84" rx="4" fill="#FAF0D8" stroke="#5A3B24" stroke-width="2"/>
+    <polyline points="0,0 64,46 128,0" fill="none" stroke="#8F6A4A" stroke-width="1.6"/>
+    <line x1="18" y1="62" x2="68" y2="62" stroke="#795438" stroke-width="1.2" opacity="0.6"/>
+    <line x1="18" y1="70" x2="54" y2="70" stroke="#795438" stroke-width="1.2" opacity="0.6"/>
+    <!-- Crimson wax seal -->
+    <circle cx="64" cy="44" r="12" fill="#8E222B" stroke="#4D1117" stroke-width="1.6"/>
+    <circle cx="64" cy="44" r="7" fill="none" stroke="#D98B8B" stroke-width="1" opacity="0.7"/>
+  </g>
+
+  <!-- Pressed Vintage Rose Blossom -->
+  <g transform="translate(238 112) rotate(14)">
+    <path d="M0 24 Q-10 48 -4 72" fill="none" stroke="#3C5A3E" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M-4 46 Q-22 38 -20 26 Q-6 30 -4 46 Z" fill="#4C6E4D" stroke="#233624" stroke-width="1.2"/>
+    <path d="M-4 54 Q16 46 14 34 Q0 38 -4 54 Z" fill="#4C6E4D" stroke="#233624" stroke-width="1.2"/>
+    <circle cx="0" cy="14" r="18" fill="#B63A46" stroke="#4E161C" stroke-width="1.8"/>
+    <path d="M-10 12 Q0 2 10 12 Q4 24 -8 18" fill="#D45764" stroke="#4E161C" stroke-width="1.3"/>
+    <circle cx="0" cy="14" r="5" fill="#7E1E28"/>
+  </g>
+</svg>
+

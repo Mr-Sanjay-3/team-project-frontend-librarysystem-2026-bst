@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Living Book Archive</title>
+    <meta name="description"
+        content="ACSA Credil is a tactile, nostalgic digital book library federating Open Library, Internet Archive, and classic open books into a living reading room.">
+    <link rel="stylesheet" href="styles/home.css">
+</head>
+
+<body>
+    <!-- First-visit loader overlay -->
+    <div id="site-loader-overlay" class="site-loader-overlay" aria-hidden="true">
+        <iframe src="loader.html?embed=1" title="Loading Book Archive"></iframe>
+    </div>
+
+    <!-- Candlelight mode toggle -->
+    <input type="checkbox" id="lamp-toggle" class="visually-hidden-input" aria-label="Toggle Candlelight Reading Mode">
+
+    <div class="archive-shell">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <div class="candle-vignette" aria-hidden="true"></div>
+
+        <!-- Header -->
+        <header class="site-header">
+            <nav class="main-nav" aria-label="Primary Archive Navigation">
+                <a href="#home" class="brand-crest">
+                    <div class="brand-emblem">
+                        <img src="./assets/images/owlewithbooks2.webp" alt="ACSA Credil Owl Crest">
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-name">ACSA</span>
+                        <span class="brand-tagline">Open Book Archive</span>
+                    </div>
+                </a>
+
+                <!-- Mobile menu toggle -->
+                <input type="checkbox" id="nav-drawer-toggle" class="visually-hidden-input">
+                <label for="nav-drawer-toggle" class="nav-burger" aria-label="Toggle Menu">
+                    <span></span><span></span><span></span>
+                </label>
+
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link is-active">Home</a></li>
+                    <li><a href="collection.html" class="nav-link">Library</a></li>
+                    <li><a href="reader.html" class="nav-link">Read Room</a></li>
+                    <li><a href="#about-archive" class="nav-link">About Archive</a></li>
+                    <li><a href="#features" class="nav-link">Feature</a></li>
+                    <li><a href="#team" class="nav-link">About Our Team</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <label for="lamp-toggle" class="lamp-pill"
+                        title="Switch between Daylight Vellum and Candlelight Study">
+                        <span class="lamp-flame" aria-hidden="true"></span>
+                        <span class="lamp-label-day">Candlelight</span>
+                        <span class="lamp-label-night">Daylight</span>
+                    </label>
+                    <button type="button" id="home-open-desk-btn" class="desk-pill" title="Saved Reading Desk books">
+                        <span>Reading Desk</span>
+                        <span class="desk-count" id="home-desk-count">00</span>
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Hero -->
+            <section id="home" class="hero-section">
+                <img src="./assets/images/black-halftone-dots-curved-waveform-pattern-isolated-on-transparent-background-for-comic-book-print-layouts-png.webp"
+                    alt="" class="hero-halftone" aria-hidden="true">
+                <img src="./assets/images/corner-lines-card-decorative-elements-vintage-scroll-lines-transparent-background-png.webp"
+                    alt="" class="corner-ornament corner-tl" aria-hidden="true">
+                <img src="./assets/images/corner-lines-card-decorative-elements-vintage-scroll-lines-transparent-background-png.webp"
+                    alt="" class="corner-ornament corner-br" aria-hidden="true">
+
+                <div class="container-wide hero-grid">
+                    <div class="hero-editorial">
+                        <div class="book-eyebrow">
+                            <span class="eyebrow-dot"></span>
+                            <span>Book NO. I &bull; OPEN LIBRARY &amp; INTERNET ARCHIVE</span>
+                        </div>
+
+                        <h1 class="hero-title">
+                            Where Forgotten
+                            <span class="title-script">Manuscripts</span>
+                            Breathe Again.
+                        </h1>
+
+                        <p class="hero-lead">
+                            Step away from sterile search lists into a sunlit, tactile reading sanctuary.
+                            <strong>ACSA Book Archive</strong> curates millions of open-access volumes from
+                            <em>Open Library</em>, <em>Internet Archive</em>, and classic public-domain vaults
+                            with physical shelf presence and living marginalia.
+                        </p>
+
+                        <!-- Catalog search bar -->
+                        <form class="catalog-search-box" action="collection.html" method="get" role="search"
+                            aria-label="Search Open Book Archives">
+                            <div class="search-brass-rim">
+                                <span class="search-icon" aria-hidden="true">&#9906;</span>
+                                <input type="search" id="catalog-search-input" name="q"
+                                    placeholder="Search titles, authors, ISBN, or archival subjects (e.g. Kepler, Botany, Odyssey)..."
+                                    autocomplete="off">
+                                <button type="submit" class="search-submit-btn">
+                                    Pull Catalog
+                                </button>
+                            </div>
+                            <div class="search-source-bar">
+                                <span class="source-prefix">Quick Wings:</span>
+                                <a href="collection.html?type=tech-stack" class="quick-tag">#TechStack</a>
+                                <a href="collection.html?type=ethical-hacking" class="quick-tag">#EthicalHacking</a>
+                                <a href="collection.html?type=science-cosmos" class="quick-tag">#Astronomy</a>
+                            </div>
+                        </form>
+
+                        <div class="hero-cta-row">
+                            <a href="collection.html" class="btn-primary-wax">
+                                <span>Browse Book Wings</span>
+                                <span class="arrow-glide">&rarr;</span>
+                            </a>
+                            <a href="#featured-book" class="btn-secondary-vellum">
+                                <span>Open Featured Tome</span>
+                            </a>
+                        </div>
+
+                        <dl class="hero-metrics">
+                            <div class="metric-card">
+                                <dt>Open Library Records</dt>
+                                <dd>20M+</dd>
+                            </div>
+                            <div class="metric-card">
+                                <dt>Public Domain books</dt>
+                                <dd>70K+</dd>
+                            </div>
+                            <div class="metric-card">
+                                <dt>Curated Reading Wings</dt>
+                                <dd>06</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <!-- Featured 3D book preview -->
+                    <div class="hero-stage">
+                        <div class="archival-plate-backdrop">
+                            <img src="./assets/images/old-book-shelf.webp"
+                                alt="Carved antique oak bookshelf filled with leather-bound volumes"
+                                class="hero-shelf-ghost">
+                        </div>
+
+                        <!-- Rotating Circular Ex-Libris Ink Seal -->
+                        <div class="ex-libris-seal" aria-hidden="true">
+                            <svg viewBox="0 0 140 140" class="seal-svg">
+                                <defs>
+                                    <path id="sealCircle"
+                                        d="M 70, 70 m -52, 0 a 52,52 0 1,1 104,0 a 52,52 0 1,1 -104,0" />
+                                </defs>
+                                <circle cx="70" cy="70" r="64" fill="none" stroke="currentColor" stroke-width="1"
+                                    stroke-dasharray="3 3" />
+                                <circle cx="70" cy="70" r="40" fill="none" stroke="currentColor" stroke-width="1" />
+                                <text font-size="9.5" letter-spacing="3.2" fill="currentColor">
+                                    <textPath href="#sealCircle">EX LIBRIS &bull; ACSA CREDIL &bull; OPEN ARCHIVE &bull;
+                                    </textPath>
+                                </text>
+                            </svg>
+                            <span class="seal-center-mark">AC</span>
+                        </div>
+
+                        <!-- 3D Interactive Featured Volume Mockup -->
+                        <a href="#" class="hero-book-3d" aria-label="Inspect Featured Volume: Harmonia Mundi">
+                            <div class="book-3d-wrap">
+                                <div class="book-spine-face">
+                                    <span>KEPLER &bull; 1619</span>
+                                </div>
+                                <div class="book-cover-face">
+                                    <div class="cover-gold-border">
+                                        <span class="cover-edition">OPEN LIBRARY EDITION</span>
+                                        <h2 class="cover-title">Harmonia<br>Mundi</h2>
+                                        <div class="cover-emblem-frame">
+                                            <img src="./assets/images/owlewithbooks2.webp"
+                                                alt="Owl perched on vintage books">
+                                        </div>
+                                        <p class="cover-author">Johannes Kepler</p>
+                                        <span class="cover-callno">QB 41 .K38 &bull; book IV</span>
+                                    </div>
+                                </div>
+                                <div class="book-pages-edge"></div>
+                            </div>
+                        </a>
+
+                        <!-- Handwritten Marginalia Sticky Slip -->
+                        <aside class="marginalia-slip">
+                            <span class="pin-tack" aria-hidden="true"></span>
+                            <p class="slip-note">
+                                "Hover the tome to lift it from the desk &mdash; click to inspect its archival dossier."
+                            </p>
+                            <span class="slip-sig">&mdash; Head Archivist</span>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured manuscript spread -->
+            <section id="featured-book" class="manuscript-section">
+                <div class="container-wide">
+                    <div class="section-header-plaque">
+                        <img src="./assets/images/vintage-label-elements-brown-frame-brand-label-name-frame-transparent-background-png.webp"
+                            alt="" class="plaque-frame-img" loading="lazy" decoding="async" aria-hidden="true">
+                        <div class="plaque-text">
+                            <span class="plaque-kicker">CURATOR'S READING TABLE</span>
+                            <h2>The Open Manuscript Spread</h2>
+                        </div>
+                    </div>
+
+                    <div class="open-book-stage">
+                        <img src="./assets/images/open-antique-book-old-off-white-pages-with-design-space.jpg"
+                            alt="Open antique book with aged off-white pages on parchment desk" class="open-book-photo"
+                            loading="lazy" decoding="async">
+
+                        <!-- Floating Quill & Purple Inkwell beside the open spread -->
+                        <img src="./assets/images/purple-feather-quill-and-ink-bottle-symbol-of-writing-creativity-and-artistic-expression-isolated-on-transparent-background-png.png"
+                            alt="Feather quill and ink bottle" class="floating-quill" loading="lazy" decoding="async">
+
+                        <!-- Left Page Overlay: Archival Dossier -->
+                        <div class="book-page-overlay page-left">
+                            <div class="page-running-head">
+                                <span>VOL. XLII &bull; OPEN LIBRARY book</span>
+                                <span>p. 114</span>
+                            </div>
+                            <span class="wax-badge">Featured Selection</span>
+                            <h3 class="spread-title">On the Revolutions &amp; Celestial Harmonies</h3>
+                            <p class="spread-author">By Johannes Kepler &bull; Digitized Edition (1619 / 2026)</p>
+
+                            <dl class="dossier-meta">
+                                <div>
+                                    <dt>Catalog Source</dt>
+                                    <dd>Open Library &bull; OL243519W</dd>
+                                </div>
+                                <div>
+                                    <dt>Subject Wing</dt>
+                                    <dd>Astronomy, Sacred Geometry &amp; Optics</dd>
+                                </div>
+                                <div>
+                                    <dt>Access Tier</dt>
+                                    <dd>Full Public Manuscript</dd>
+                                </div>
+                            </dl>
+
+                            <div class="spread-actions">
+                                <a href="reader.html?id=builtin:frankenstein" class="btn-ink-small">Read in Archive
+                                    Room</a>
+                                <a href="collection.html" class="btn-outline-small">Jump to Shelf &rarr;</a>
+                            </div>
+                        </div>
+
+                        <!-- Right Page Overlay: Illuminated Excerpt + Page Curl -->
+                        <div class="book-page-overlay page-right">
+                            <div class="page-running-head">
+                                <span>CHAPTER V &bull; EXCERPT</span>
+                                <span>p. 115</span>
+                            </div>
+                            <p class="illuminated-excerpt">
+                                <span class="drop-cap">N</span>ature loves to conceal herself in quiet libraries,
+                                waiting patiently between linen bindings and faded ink until a curious scholar lifts the
+                                cover.
+                                Every star charted upon copperplate and every botanical specimen pressed into parchment
+                                survives only so long as new eyes read them anew.
+                            </p>
+                            <div class="handwritten-margin-box">
+                                <span class="margin-tag">Archivist's Margin Note:</span>
+                                <p class="margin-handwriting">
+                                    "Compare plate VII with Galileo's 1610 Sidereus Nuncius in the Cosmos Wing below."
+                                </p>
+                            </div>
+                            <div class="page-curl-hint" aria-hidden="true">
+                                <span>Turn Page</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Library shelves -->
+            <section id="library" class="library-section">
+                <div class="container-wide">
+                    <div class="vault-banner">
+                        <img src="./assets/images/elegant-red-vintage-frame-with-corner-scrollwork-suitable-for-sign-design-transparent-background-png.webp"
+                            alt="" class="vault-banner-bg" loading="lazy" decoding="async" aria-hidden="true">
+                        <div class="vault-banner-content">
+                            <span class="vault-kicker">FEDERATED CATALOG WING</span>
+                            <h2>The Living Library Shelves</h2>
+                            <p>Curated collections from Open Library &amp; Internet Archive, ready to explore and
+                                search</p>
+                        </div>
+                    </div>
+
+                    <div class="grand-bookcases-showcase">
+                        <div class="bookcase-wing">
+                            <img src="./assets/images/old-book-shelf.webp" alt="Antique oak carved library bookshelf"
+                                loading="lazy" decoding="async">
+                            <span class="bookcase-caption">Oak Wing &bull; Natural History &amp; Classics</span>
+                        </div>
+
+                        <div class="bookcase-center-portal">
+                            <img src="./assets/images/indian-gate-frame-template-for-invitation-banner-wedding-design-black-outline-on-white-background-png.webp"
+                                alt="" class="portal-arch-outline" loading="lazy" decoding="async" aria-hidden="true">
+                            <div class="portal-inner">
+                                <span class="portal-tag">CATALOG READY</span>
+                                <h3>Select a Shelf Wing Below</h3>
+                                <p>
+                                    Every volume card below reflects the look and feel of a classic reading room.
+                                    Filter by wing or open any volume on the shelf to preview its details.
+                                </p>
+                                <div class="portal-stats">
+                                    <span><strong>4</strong> Live Wings</span>
+                                    <span>&bull;</span>
+                                    <span><strong>8</strong> Featured books</span>
+                                    <span>&bull;</span>
+                                    <span><strong>Live Search</strong> Ready</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bookcase-wing">
+                            <img src="./assets/images/vintage-brown-book-shelf-with-books-transparent-background-free-png.png"
+                                alt="Grand arched dark mahogany library cabinet with gilded books" loading="lazy"
+                                decoding="async">
+                            <span class="bookcase-caption">Mahogany Cabinet &bull; Rare Philosophy &amp; Voyages</span>
+                        </div>
+                    </div>
+
+                    <!-- Shelf category tabs -->
+                    <div class="shelf-filter-system">
+                        <input type="radio" name="shelf-cat" id="tab-all" class="shelf-radio" checked>
+                        <input type="radio" name="shelf-cat" id="tab-classics" class="shelf-radio">
+                        <input type="radio" name="shelf-cat" id="tab-cosmos" class="shelf-radio">
+                        <input type="radio" name="shelf-cat" id="tab-myth" class="shelf-radio">
+                        <input type="radio" name="shelf-cat" id="tab-philosophy" class="shelf-radio">
+
+                        <div class="shelf-tabs-bar" role="tablist" aria-label="Filter Library Collections">
+                            <label for="tab-all" class="shelf-tab" data-tab="all">All Collections</label>
+                            <label for="tab-classics" class="shelf-tab" data-tab="classics">Classic Literature</label>
+                            <label for="tab-cosmos" class="shelf-tab" data-tab="cosmos">Science &amp; Cosmos</label>
+                            <label for="tab-myth" class="shelf-tab" data-tab="myth">Myth &amp; Voyages</label>
+                            <label for="tab-philosophy" class="shelf-tab" data-tab="philosophy">Philosophy &amp;
+                                Art</label>
+                        </div>
+
+                        <!-- Tactile Bookshelf Grid -->
+                        <div class="books-grid" id="books-catalog-grid">
+                            <!-- Book Card 1 -->
+                            <article class="book-card" data-category="cosmos" data-source="openlibrary">
+                                <div class="book-stage">
+                                    <div class="tactile-book tone-indigo">
+                                        <span class="tactile-spine"></span>
+                                        <div class="tactile-cover">
+                                            <span class="book-source-ribbon">Open Library</span>
+                                            <span class="tactile-year">1610</span>
+                                            <h3 class="tactile-cover-title">Sidereus Nuncius</h3>
+                                            <span class="tactile-cover-rule"></span>
+                                            <span class="tactile-cover-author">Galileo Galilei</span>
+                                        </div>
+                                        <span class="tactile-pages"></span>
+                                    </div>
+                                </div>
+                                <div class="book-card-body">
+                                    <div class="book-meta-row">
+                                        <span class="subject-pill">Science &amp; Cosmos</span>
+                                        <span class="availability-pill is-open">Full Text</span>
+                                    </div>
+                                    <h4 class="book-title">Sidereus Nuncius (The Starry Messenger)</h4>
+                                    <p class="book-author">Galileo Galilei &bull; Venice, 1610</p>
+                                    <p class="book-blurb">Early telescopic observations of the Moon's mountains and
+                                        Jupiter's moons.</p>
+                                    <div class="book-card-actions">
+                                        <a href="#book-modal" class="card-btn-inspect">Inspect Book</a>
+                                        <button type="button" class="card-btn-save"
+                                            title="Save to Reading Desk">&#9825;</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Book Card 2 -->
+                            <article class="book-card" data-category="classics" data-source="gutenberg">
+                                <div class="book-stage">
+                                    <div class="tactile-book tone-oxblood">
+                                        <span class="tactile-spine"></span>
+                                        <div class="tactile-cover">
+                                            <span class="book-source-ribbon">Gutenberg</span>
+                                            <span class="tactile-year">1818</span>
+                                            <h3 class="tactile-cover-title">Frankenstein</h3>
+                                            <span class="tactile-cover-rule"></span>
+                                            <span class="tactile-cover-author">Mary Shelley</span>
+                                        </div>
+                                        <span class="tactile-pages"></span>
+                                    </div>
+                                </div>
+                                <div class="book-card-body">
+                                    <div class="book-meta-row">
+                                        <span class="subject-pill">Classic Literature</span>
+                                        <span class="availability-pill is-open">Full Text</span>
+                                    </div>
+                                    <h4 class="book-title">Frankenstein; or, The Modern Prometheus</h4>
+                                    <p class="book-author">Mary Wollstonecraft Shelley &bull; 1818</p>
+                                    <p class="book-blurb">The foundational gothic inquiry into creation, ambition, and
+                                        solitude.</p>
+                                    <div class="book-card-actions">
+                                        <a href="#book-modal" class="card-btn-inspect">Inspect Book</a>
+                                        <button type="button" class="card-btn-save"
+                                            title="Save to Reading Desk">&#9825;</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Book Card 3 -->
+                            <article class="book-card" data-category="myth" data-source="internetarchive">
+                                <div class="book-stage">
+                                    <div class="tactile-book tone-forest">
+                                        <span class="tactile-spine"></span>
+                                        <div class="tactile-cover">
+                                            <span class="book-source-ribbon">Internet Archive</span>
+                                            <span class="tactile-year">8th c. BCE</span>
+                                            <h3 class="tactile-cover-title">The Odyssey</h3>
+                                            <span class="tactile-cover-rule"></span>
+                                            <span class="tactile-cover-author">Homer</span>
+                                        </div>
+                                        <span class="tactile-pages"></span>
+                                    </div>
+                                </div>
+                                <div class="book-card-body">
+                                    <div class="book-meta-row">
+                                        <span class="subject-pill">Myth &amp; Voyages</span>
+                                        <span class="availability-pill is-open">Illustrated Scan</span>
+                                    </div>
+                                    <h4 class="book-title">The Odyssey (Translated Edition)</h4>
+                                    <p class="book-author">Homer &bull; Classical Epic</p>
+                                    <p class="book-blurb">Ten years across wine-dark seas, sirens, and the long voyage
+                                        home to Ithaca.</p>
+                                    <div class="book-card-actions">
+                                        <a href="#" class="card-btn-inspect">Inspect book</a>
+                                        <button type="button" class="card-btn-save"
+                                            title="Save to Reading Desk">&#9825;</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Book Card 4 -->
+                            <article class="book-card" data-category="philosophy" data-source="openlibrary">
+                                <div class="book-stage">
+                                    <div class="tactile-book tone-walnut">
+                                        <span class="tactile-spine"></span>
+                                        <div class="tactile-cover">
+                                            <span class="book-source-ribbon">Open Library</span>
+                                            <span class="tactile-year">180</span>
+                                            <h3 class="tactile-cover-title">Meditations</h3>
+                                            <span class="tactile-cover-rule"></span>
+                                            <span class="tactile-cover-author">Marcus Aurelius</span>
+                                        </div>
+                                        <span class="tactile-pages"></span>
+                                    </div>
+                                </div>
+                                <div class="book-card-body">
+                                    <div class="book-meta-row">
+                                        <span class="subject-pill">Philosophy &amp; Art</span>
+                                        <span class="availability-pill is-open">Full Text</span>
+                                    </div>
+                                    <h4 class="book-title">Meditations: Private Notebooks</h4>
+                                    <p class="book-author">Marcus Aurelius &bull; Stoic Archive</p>
+                                    <p class="book-blurb">Candid nocturnal reflections on duty, impermanence, and inner
+                                        stillness.</p>
+                                    <div class="book-card-actions">
+                                        <a href="#" class="card-btn-inspect">Inspect book</a>
+                                        <button type="button" class="card-btn-save"
+                                            title="Save to Reading Desk">&#9825;</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Book Card 5 -->
+                            <article class="book-card" data-category="cosmos" data-source="internetarchive">
+                                <div class="book-stage">
+                                    <div class="tactile-book tone-amber">
+                                        <span class="tactile-spine"></span>
+                                        <div class="tactile-cover">
+                                            <span class="book-source-ribbon">Internet Archive</span>
+                                            <span class="tactile-year">1859</span>
+                                            <h3 class="tactile-cover-title">Origin of Species</h3>
+                                            <span class="tactile-cover-rule"></span>
+                                            <span class="tactile-cover-author">Charles Darwin</span>
+                                        </div>
+                                        <span class="tactile-pages"></span>
+                                    </div>
+                                </div>
+                                <div class="book-card-body">
+                                    <div class="book-meta-row">
+                                        <span class="subject-pill">Science &amp; Cosmos</span>
+                                        <span class="availability-pill is-open">1st Ed. Scan</span>
+                                    </div>
+                                    <h4 class="book-title">On the Origin of Species</h4>
+                                    <p class="book-author">Charles Darwin &bull; London, 1859</p>
+                                    <p class="book-blurb">Field notebooks and natural selection essays illustrated from
+                                        HMS Beagle.</p>
+                                    <div class="book-card-actions">
+                                        <a href="#" class="card-btn-inspect">Inspect book</a>
+                                        <button type="button" class="card-btn-save"
+                                            title="Save to Reading Desk">&#9825;</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Book Card 6 -->
+                            <article class="book-card" data-category="classics" data-source="openlibrary">
+                                <div class="book-stage">
+                                    <div class="tactile-book tone-plum">
+                                        <span class="tactile-spine"></span>
+                                        <div class="tactile-cover">
+                                            <span class="book-source-ribbon">Open Library</span>
+                                            <span class="tactile-year">1847</span>
+                                            <h3 class="tactile-cover-title">Jane Eyre</h3>
+                                            <span class="tactile-cover-rule"></span>
+                                            <span class="tactile-cover-author">Charlotte Bront&euml;</span>
+                                        </div>
+                                        <span class="tactile-pages"></span>
+                                    </div>
+                                </div>
+                                <div class="book-card-body">
+                                    <div class="book-meta-row">
+                                        <span class="subject-pill">Classic Literature</span>
+                                        <span class="availability-pill is-borrow">Borrowable</span>
+                                    </div>
+                                    <h4 class="book-title">Jane Eyre: An Autobiography</h4>
+                                    <p class="book-author">Charlotte Bront&euml; &bull; 1847</p>
+                                    <p class="book-blurb">Moorland resilience, candlelit corridors of Thornfield Hall,
+                                        and fierce conscience.</p>
+                                    <div class="book-card-actions">
+                                        <a href="#" class="card-btn-inspect">Inspect book</a>
+                                        <button type="button" class="card-btn-save"
+                                            title="Save to Reading Desk">&#9825;</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Book Card 7 -->
+                            <article class="book-card" data-category="myth" data-source="openlibrary">
+                                <div class="book-stage">
+                                    <div class="tactile-book tone-slate">
+                                        <span class="tactile-spine"></span>
+                                        <div class="tactile-cover">
+                                            <span class="book-source-ribbon">Open Library</span>
+                                            <span class="tactile-year">1870</span>
+                                            <h3 class="tactile-cover-title">20,000 Leagues</h3>
+                                            <span class="tactile-cover-rule"></span>
+                                            <span class="tactile-cover-author">Jules Verne</span>
+                                        </div>
+                                        <span class="tactile-pages"></span>
+                                    </div>
+                                </div>
+                                <div class="book-card-body">
+                                    <div class="book-meta-row">
+                                        <span class="subject-pill">Myth &amp; Voyages</span>
+                                        <span class="availability-pill is-open">Full Text</span>
+                                    </div>
+                                    <h4 class="book-title">Twenty Thousand Leagues Under the Seas</h4>
+                                    <p class="book-author">Jules Verne &bull; Illustrated 1870</p>
+                                    <p class="book-blurb">Aboard Captain Nemo's Nautilus through sunken ruins and
+                                        luminous trenches.</p>
+                                    <div class="book-card-actions">
+                                        <a href="#" class="card-btn-inspect">Inspect book</a>
+                                        <button type="button" class="card-btn-save"
+                                            title="Save to Reading Desk">&#9825;</button>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Book Card 8 -->
+                            <article class="book-card" data-category="philosophy" data-source="gutenberg">
+                                <div class="book-stage">
+                                    <div class="tactile-book tone-sepia">
+                                        <span class="tactile-spine"></span>
+                                        <div class="tactile-cover">
+                                            <span class="book-source-ribbon">Gutenberg</span>
+                                            <span class="tactile-year">1509</span>
+                                            <h3 class="tactile-cover-title">The Notebooks</h3>
+                                            <span class="tactile-cover-rule"></span>
+                                            <span class="tactile-cover-author">Leonardo da Vinci</span>
+                                        </div>
+                                        <span class="tactile-pages"></span>
+                                    </div>
+                                </div>
+                                <div class="book-card-body">
+                                    <div class="book-meta-row">
+                                        <span class="subject-pill">Philosophy &amp; Art</span>
+                                        <span class="availability-pill is-open">Plates &amp; Text</span>
+                                    </div>
+                                    <h4 class="book-title">The Notebooks of Leonardo da Vinci</h4>
+                                    <p class="book-author">Leonardo da Vinci &bull; Renaissance Codices</p>
+                                    <p class="book-blurb">Mirror-written sketches of flight, anatomy, water currents,
+                                        and light.</p>
+                                    <div class="book-card-actions">
+                                        <a href="#" class="card-btn-inspect">Inspect book</a>
+                                        <button type="button" class="card-btn-save"
+                                            title="Save to Reading Desk">&#9825;</button>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <!-- Curated Special Wings (Showcasing All Custom Illustrated Assets) -->
+                        <div class="special-wings-header">
+                            <span class="wing-rule"></span>
+                            <h3>Curator's Special Reading Wings</h3>
+                            <span class="wing-rule"></span>
+                        </div>
+
+                        <div class="special-wings-grid">
+                            <article class="wing-card wing-midnight">
+                                <div class="wing-illustration">
+                                    <img src="./assets/images/just-one-more-chapter-skeleton-reading-design-png.png"
+                                        alt="Just One More Chapter skeleton reading in armchair under lamp"
+                                        loading="lazy" decoding="async">
+                                </div>
+                                <div class="wing-copy">
+                                    <span class="wing-badge">Late-Hour Club</span>
+                                    <h4>Midnight Reading Room</h4>
+                                    <p>Gothic mysteries, uncanny tales, and cozy lamp-lit chapters curated for nocturnal
+                                        readers.</p>
+                                    <a href="collection.html?type=horror" class="wing-link">Enter Midnight Wing
+                                        &rarr;</a>
+                                </div>
+                            </article>
+
+                            <article class="wing-card wing-naturalist">
+                                <div class="wing-illustration">
+                                    <img src="./assets/images/vintage-monochrome-illustration-of-a-smart-giraffe-reading-a-book-png.webp"
+                                        alt="Vintage monochrome illustration of a bespectacled giraffe reading a book"
+                                        loading="lazy" decoding="async">
+                                </div>
+                                <div class="wing-copy">
+                                    <span class="wing-badge">Whimsy &amp; Zoology</span>
+                                    <h4>Natural History &amp; Young Scholars</h4>
+                                    <p>Engraved bestiaries, Victorian fables, and curious field guides for lifelong
+                                        learners.</p>
+                                    <a href="collection.html?type=science-cosmos" class="wing-link">Enter Naturalist
+                                        Wing &rarr;</a>
+                                </div>
+                            </article>
+
+                            <article class="wing-card wing-voyages">
+                                <div class="wing-illustration is-engraving">
+                                    <img src="./assets/images/eagleraidmen.avif"
+                                        alt="Ad Astra vintage engraving of rider on giant eagle" loading="lazy"
+                                        decoding="async">
+                                </div>
+                                <div class="wing-copy">
+                                    <span class="wing-badge">Ad Astra Prints</span>
+                                    <h4>Mythic Voyages &amp; Cartography</h4>
+                                    <p>Antique atlases, celestial voyages, and copperplate adventure books from world
+                                        archives.</p>
+                                    <a href="collection.html?type=mystery" class="wing-link">Enter Voyages Wing
+                                        &rarr;</a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About the archive -->
+            <section id="about-archive" class="about-archive-section">
+                <div class="container-wide">
+                    <div class="about-grid">
+                        <div class="about-visual-plate">
+                            <div class="vinegrape-frame-card">
+                                <img src="./assets/images/vinegrape.webp"
+                                    alt="Botanical and anatomical heart-root ink frame" class="vinegrape-bg"
+                                    loading="lazy" decoding="async">
+                                <div class="vinegrape-inner">
+                                    <img src="./assets/images/owlewithbook.png"
+                                        alt="Watercolor owl perched on stacked illustrated vintage books"
+                                        class="about-owl-img" loading="lazy" decoding="async">
+                                    <p class="plate-caption">
+                                        "Every Book Holds a Story. Every Archive Holds a World."
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="about-narrative">
+                            <span class="section-kicker">ABOUT THE ARCHIVE</span>
+                            <h2 class="section-heading">
+                                Every Book Holds a Story.
+                                <span class="heading-accent">Every Archive Holds a World.</span>
+                            </h2>
+                            <p class="about-welcome-line">
+                                Welcome to a smarter space where knowledge finds its place and discovery has no
+                                boundaries.
+                            </p>
+                            <p class="about-lead">
+                                Our archive is more than just a digital collection of books. It is a thoughtfully
+                                designed digital library platform that brings books, information, and readers together
+                                through technology.
+                            </p>
+                            <p class="about-lead">
+                                Designed to simplify traditional library operations, our system provides an organized
+                                environment for discovering books, managing collections, and making knowledge more
+                                accessible.
+                            </p>
+
+                            <!-- Golden Frame Manifesto Quote -->
+                            <div class="golden-manifesto-card">
+                                <img src="./assets/images/golden-frame-elements-gold-angles-border-on-transparent-background-generative-ai-png.webp"
+                                    alt="" class="golden-frame-overlay" loading="lazy" decoding="async"
+                                    aria-hidden="true">
+                                <blockquote>
+                                    "We believe knowledge should never be lost in shelves or buried in records. It
+                                    should always be one search away."
+                                </blockquote>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- What Makes Us Different? -->
+                    <div class="difference-block">
+                        <div class="difference-header">
+                            <span class="section-kicker">THE ARCHIVE ADVANTAGE</span>
+                            <h3 class="difference-heading">What Makes Us Different?</h3>
+                        </div>
+
+                        <div class="difference-grid">
+                            <article class="diff-card">
+                                <div class="diff-top">
+                                    <span class="diff-index">01</span>
+                                    <span class="diff-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="11" cy="11" r="7" />
+                                            <path d="m20 20-3.5-3.5" />
+                                            <path d="M11 8v6M8 11h6" />
+                                        </svg>
+                                    </span>
+                                </div>
+                                <h4>Intelligent Discovery</h4>
+                                <p>Explore and discover books with ease.</p>
+                            </article>
+
+                            <article class="diff-card">
+                                <div class="diff-top">
+                                    <span class="diff-index">02</span>
+                                    <span class="diff-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                                            <path d="M8 7h8M8 11h6" />
+                                        </svg>
+                                    </span>
+                                </div>
+                                <h4>Digital Organization</h4>
+                                <p>Keep library collections structured and organized.</p>
+                            </article>
+
+                            <article class="diff-card">
+                                <div class="diff-top">
+                                    <span class="diff-index">03</span>
+                                    <span class="diff-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M16 3h5v5" />
+                                            <path d="M8 21H3v-5" />
+                                            <path d="M21 3 14 10" />
+                                            <path d="M3 21l7-7" />
+                                        </svg>
+                                    </span>
+                                </div>
+                                <h4>Seamless Management</h4>
+                                <p>Simplify book records, borrowing, and returning.</p>
+                            </article>
+
+                            <article class="diff-card">
+                                <div class="diff-top">
+                                    <span class="diff-index">04</span>
+                                    <span class="diff-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3" y="4" width="18" height="14" rx="2" />
+                                            <path d="M8 20h8M12 18v2" />
+                                            <path d="m9 11 2 2 4-4" />
+                                        </svg>
+                                    </span>
+                                </div>
+                                <h4>User-Friendly Experience</h4>
+                                <p>Enjoy a clean and intuitive interface.</p>
+                            </article>
+
+                            <article class="diff-card">
+                                <div class="diff-top">
+                                    <span class="diff-index">05</span>
+                                    <span class="diff-icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+                                            <path d="m9 12 2 2 4-4" />
+                                        </svg>
+                                    </span>
+                                </div>
+                                <h4>Knowledge Preservation</h4>
+                                <p>Maintain organized digital records for future reference.</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features -->
+            <section id="features" class="features-section">
+                <div class="container-wide">
+                    <div class="features-crest-header">
+                        <img src="./assets/images/vintage-frame-elegant-scroll-lines-branded-decorative-elements-transparent-background-png.webp"
+                            alt="" class="crest-scroll-img" loading="lazy" decoding="async" aria-hidden="true">
+                        <span class="section-kicker">ARCHITECTURAL CAPABILITIES</span>
+                        <h2 class="section-heading">Crafted Features of the Reading Room</h2>
+                        <p class="section-subcopy">
+                            Every interaction is built to bridge nostalgic print craftsmanship with modern web library
+                            workflows.
+                        </p>
+                    </div>
+
+                    <div class="features-bento">
+                        <article class="feature-card feature-spotlight">
+                            <div class="spotlight-art">
+                                <img src="./assets/images/watercolor-book-with-feather-and-floral-illustration-for-creative-design-education-concept-watercolor-composition-for-banner-poster-card-invitation-copy-space-end-of-course-back-to-school-png.webp"
+                                    alt="Open watercolor book with white daisy and feather quill" loading="lazy"
+                                    decoding="async">
+                            </div>
+                            <div class="spotlight-copy">
+                                <span class="feature-tag">Signature UI</span>
+                                <h3>3D Page-Flip Tome &amp; Seamless Entry</h3>
+                                <p>
+                                    Beginning from our page-turning book intro, the reading room keeps smooth page
+                                    momentum, clean paper texture, and warm vellum lighting from first load to final
+                                    chapter.
+                                </p>
+                                <a href="reader.html" class="feature-inline-link">Enter the Reading Room &rarr;</a>
+                            </div>
+                        </article>
+
+                        <article class="feature-card">
+                            <span class="feature-roman">02</span>
+                            <h3>Live Open Library &amp; Internet Archive Sync</h3>
+                            <p>Connected directly to Open Library Search &amp; Covers APIs to load live shelves,
+                                editions, and instant reading links.</p>
+                            <span class="feature-status">Live Catalog</span>
+                        </article>
+
+                        <article class="feature-card">
+                            <span class="feature-roman">03</span>
+                            <h3>Candlelight Dark-Academia Mode</h3>
+                            <p>Switch seamlessly between sunlit vellum and warm amber candlelight using the Reading Lamp
+                                toggle in the top bar.</p>
+                            <label for="lamp-toggle" class="feature-status is-interactive">Try Reading Lamp
+                                &rarr;</label>
+                        </article>
+
+                        <article class="feature-card">
+                            <span class="feature-roman">04</span>
+                            <h3>Marginalia &amp; Ex-Libris Bookmarks</h3>
+                            <p>Save volumes to your personal Reading Desk drawer, annotate quotes in handwritten ink
+                                script, and organize custom bookplates.</p>
+                            <span class="feature-status">Personal Bookmarks</span>
+                        </article>
+
+                        <article class="feature-card">
+                            <span class="feature-roman">05</span>
+                            <h3>Dewey &amp; Subject Wing Filtering</h3>
+                            <p>Browse bookshelves across Literature, Cosmos, Philosophy, and Rare Voyages without
+                                jarring page reloads.</p>
+                            <span class="feature-status">Instant Filtering</span>
+                        </article>
+
+                        <article class="feature-card">
+                            <span class="feature-roman">06</span>
+                            <h3>Accessible Responsive Book Grid</h3>
+                            <p>Designed for crisp legibility across widescreen desktop displays, laptops, tablets,
+                                and mobile reading sessions.</p>
+                            <span class="feature-status">Readable Layout</span>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About our team -->
+            <section id="team" class="team-section">
+                <div class="container-wide">
+                    <div class="team-header">
+                        <span class="section-kicker">ABOUT OUR TEAM &bull; MEET THE MINDS BEHIND THE ARCHIVE</span>
+                        <h2 class="section-heading">
+                            Four Minds. One Vision.
+                            <span class="heading-accent">Endless Possibilities.</span>
+                        </h2>
+                        <p class="team-lead-highlight">
+                            Behind every great digital experience is a team driven by creativity, collaboration, and
+                            innovation.
+                        </p>
+                        <p class="section-subcopy">
+                            Our library management system is brought to life by four passionate developers and
+                            designers who combined their individual skills to create a smarter library experience.
+                        </p>
+                        <div class="acsa-crest-strip" aria-label="ACSA Team Initials">
+                            <span><strong>A</strong>kkash</span>
+                            <span class="crest-sep" aria-hidden="true">&bull;</span>
+                            <span><strong>C</strong>haran</span>
+                            <span class="crest-sep" aria-hidden="true">&bull;</span>
+                            <span><strong>S</strong>anjay</span>
+                            <span class="crest-sep" aria-hidden="true">&bull;</span>
+                            <span><strong>A</strong>ndrea Elvis</span>
+                        </div>
+                        <div class="team-portfolio-bar">
+                            <a href="https://biography-blog.vercel.app/" target="_blank" rel="noopener noreferrer"
+                                class="team-portfolio-link">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <path d="M3.6 9h16.8M3.6 15h16.8" />
+                                    <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+                                </svg>
+                                <span>Visit Our Team Portfolio</span>
+                                <span aria-hidden="true">&#8599;</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="team-grid">
+                        <article class="curator-card">
+                            <img src="./assets/images/frame.webp" alt="" class="curator-frame-border" loading="lazy"
+                                decoding="async" aria-hidden="true">
+                            <div class="curator-inner">
+                                <div class="curator-top-meta">
+                                    <span class="curator-folio-num">01</span>
+                                    <div class="curator-monogram">AK</div>
+                                </div>
+                                <span class="curator-role">Full-Stack Developer</span>
+                                <h3>Akkash</h3>
+                                <p>Responsible for developing the core application functionality and connecting the
+                                    different parts of the library system into a unified experience.</p>
+                                <span class="curator-badge">Core Systems &amp; Integration</span>
+                                <div class="curator-social-links" aria-label="social links">
+                                    <a href="#" target="_blank" rel="noopener noreferrer" class="social-link-pill">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="9" />
+                                            <path d="M3.6 9h16.8M3.6 15h16.8" />
+                                            <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+                                        </svg>
+                                        <span>Portfolio</span>
+                                    </a>
+                                    <a href="#" target="_blank" rel="noopener noreferrer" class="social-link-pill">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path
+                                                d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                                            <rect x="2" y="9" width="4" height="12" />
+                                            <circle cx="4" cy="4" r="2" />
+                                        </svg>
+                                        <span>LinkedIn</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="curator-card">
+                            <img src="./assets/images/vintage-floral-frame-design-png.png" alt=""
+                                class="curator-frame-border is-floral" loading="lazy" decoding="async"
+                                aria-hidden="true">
+                            <div class="curator-inner">
+                                <div class="curator-top-meta">
+                                    <span class="curator-folio-num">02</span>
+                                    <div class="curator-monogram">AE</div>
+                                </div>
+                                <span class="curator-role">UI/UX Designer</span>
+                                <h3>Andrea Elvis</h3>
+                                <p>Contributed to the visual identity, interface structure, and overall user experience,
+                                    ensuring consistency and simplicity throughout the platform.</p>
+                                <span class="curator-badge">Visual Identity &amp; UX</span>
+                                <div class="curator-social-links" aria-label="social links">
+                                    <a href="#" target="_blank" rel="noopener noreferrer" class="social-link-pill">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="9" />
+                                            <path d="M3.6 9h16.8M3.6 15h16.8" />
+                                            <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+                                        </svg>
+                                        <span>Portfolio</span>
+                                    </a>
+                                    <a href="https://www.linkedin.com/in/andrea-elvis-700678382" target="_blank"
+                                        rel="noopener noreferrer" class="social-link-pill">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path
+                                                d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                                            <rect x="2" y="9" width="4" height="12" />
+                                            <circle cx="4" cy="4" r="2" />
+                                        </svg>
+                                        <span>LinkedIn</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="curator-card">
+                            <img src="./assets/images/frame.webp" alt="" class="curator-frame-border" loading="lazy"
+                                decoding="async" aria-hidden="true">
+                            <div class="curator-inner">
+                                <div class="curator-top-meta">
+                                    <span class="curator-folio-num">03</span>
+                                    <div class="curator-monogram">CH</div>
+                                </div>
+                                <span class="curator-role">UI/UX Designer</span>
+                                <h3> Charan</h3>
+                                <p>Focused on creating intuitive layouts, user-friendly navigation, and visually
+                                    appealing interface designs that make the platform easy to explore.
+                                </p>
+                                <span class="curator-badge">Layout &amp; Navigation Craft</span>
+                                <div class="curator-social-links" aria-label="social links">
+                                    <a href="https://www.behance.net/charanlaya" target="_blank"
+                                        rel="noopener noreferrer" class="social-link-pill">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="9" />
+                                            <path d="M3.6 9h16.8M3.6 15h16.8" />
+                                            <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+                                        </svg>
+                                        <span>Portfolio</span>
+                                    </a>
+                                    <a href="https://www.linkedin.com/in/charan-l233/ " target="_blank"
+                                        rel="noopener noreferrer" class="social-link-pill">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path
+                                                d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                                            <rect x="2" y="9" width="4" height="12" />
+                                            <circle cx="4" cy="4" r="2" />
+                                        </svg>
+                                        <span>LinkedIn</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="curator-card">
+                            <img src="./assets/images/vintage-floral-frame-design-png.png" alt=""
+                                class="curator-frame-border is-floral" loading="lazy" decoding="async"
+                                aria-hidden="true">
+                            <div class="curator-inner">
+                                <div class="curator-top-meta">
+                                    <span class="curator-folio-num">04</span>
+                                    <div class="curator-monogram">SA</div>
+                                </div>
+                                <span class="curator-role">Full-Stack Developer</span>
+                                <h3>Sanjay</h3>
+                                <p>Focused on implementing application features, developing interactive functionality,
+                                    and ensuring a smooth user experience across the system.</p>
+                                <span class="curator-badge">Features &amp; Interactivity</span>
+                                <div class="curator-social-links" aria-label="Sanjay social links">
+                                    <a href="https://sanjay-kumar-web.vercel.app" target="_blank"
+                                        rel="noopener noreferrer" class="social-link-pill">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="9" />
+                                            <path d="M3.6 9h16.8M3.6 15h16.8" />
+                                            <path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+                                        </svg>
+                                        <span>Portfolio</span>
+                                    </a>
+                                    <a href="https://www.linkedin.com/in/s-sanjay-645853432" target="_blank"
+                                        rel="noopener noreferrer" class="social-link-pill">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path
+                                                d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                                            <rect x="2" y="9" width="4" height="12" />
+                                            <circle cx="4" cy="4" r="2" />
+                                        </svg>
+                                        <span>LinkedIn</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Technology Foundation & Stack -->
+                    <div class="tech-craft-block">
+                        <div class="tech-craft-header">
+                            <span class="section-kicker">CRAFTSMANSHIP &amp; ARCHITECTURE</span>
+                            <h3 class="tech-craft-heading">
+                                Built with Simple Technology. Designed for Smarter Access.
+                            </h3>
+                            <p class="section-subcopy">
+                                Our platform is developed using three fundamental web technologies. By combining
+                                structure, design, and interactivity, we created a lightweight and accessible digital
+                                library experience.
+                            </p>
+                        </div>
+
+                        <div class="tech-trio-grid">
+                            <article class="tech-pillar-card tone-html">
+                                <div class="tech-card-head">
+                                    <span class="tech-badge-pill">HTML5</span>
+                                    <span class="tech-role-label">The Foundation</span>
+                                </div>
+                                <h4>Semantic Architecture</h4>
+                                <p>Provides the structure and semantic foundation of the platform.</p>
+                            </article>
+
+                            <article class="tech-pillar-card tone-css">
+                                <div class="tech-card-head">
+                                    <span class="tech-badge-pill">CSS3</span>
+                                    <span class="tech-role-label">The Visual Experience</span>
+                                </div>
+                                <h4>Crafted Aesthetics</h4>
+                                <p>Creates the layouts, colours, styling, animations, and responsive interface.</p>
+                            </article>
+
+                            <article class="tech-pillar-card tone-js">
+                                <div class="tech-card-head">
+                                    <span class="tech-badge-pill">JavaScript</span>
+                                    <span class="tech-role-label">The Interactive Engine</span>
+                                </div>
+                                <h4>Dynamic Behavior</h4>
+                                <p>Brings the platform to life with dynamic elements and interactive functionality.</p>
+                            </article>
+                        </div>
+
+                        <div class="tech-stack-ribbon" aria-label="Our Technology Stack">
+                            <span class="stack-label">OUR TECHNOLOGY STACK</span>
+                            <div class="stack-items">
+                                <span class="stack-pill">HTML5</span>
+                                <span class="stack-divider" aria-hidden="true">|</span>
+                                <span class="stack-pill">CSS3</span>
+                                <span class="stack-divider" aria-hidden="true">|</span>
+                                <span class="stack-pill">JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Our Philosophy & Closing Colophon -->
+                    <div class="philosophy-closing-panel">
+                        <img src="./assets/images/corner-lines-card-decorative-elements-vintage-scroll-lines-transparent-background-png.webp"
+                            alt="" class="panel-corner panel-corner-tl" loading="lazy" decoding="async"
+                            aria-hidden="true">
+                        <img src="./assets/images/corner-lines-card-decorative-elements-vintage-scroll-lines-transparent-background-png.webp"
+                            alt="" class="panel-corner panel-corner-br" loading="lazy" decoding="async"
+                            aria-hidden="true">
+
+                        <div class="philosophy-inner">
+                            <span class="section-kicker">OUR PHILOSOPHY</span>
+                            <blockquote class="philosophy-quote">
+                                "Preserve the Past. Organize the Present. Empower the Future."
+                            </blockquote>
+                            <p class="philosophy-copy">
+                                We are four individuals with one shared goal: making knowledge easier to discover,
+                                manage, and experience. This project represents our combined creativity, technical
+                                skills, teamwork, and passion for building meaningful digital solutions.
+                            </p>
+
+                            <div class="closing-banner-divider">
+                                <span class="closing-rule"></span>
+                                <span class="closing-kicker">BEYOND SHELVES, INTO KNOWLEDGE.</span>
+                                <span class="closing-rule"></span>
+                            </div>
+                            <p class="closing-tagline">
+                                Four Creators. One Digital Archive. Infinite Discoveries.
+                            </p>
+
+                            <div class="philosophy-actions">
+                                <a href="collection.html" class="btn-primary-wax">
+                                    <span>Explore the Archive</span>
+                                    <span class="arrow-glide">&rarr;</span>
+                                </a>
+                                <a href="reader.html" class="btn-secondary-vellum">
+                                    <span>Enter Read Room</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Modals -->
+        <aside id="" class="archival-modal" role="dialog" aria-modal="true" aria-labelledby="modal-book-title" hidden>
+            <div class="modal-backdrop-close" data-close-home-modal=""></div>
+            <div class="modal-parchment-card">
+                <button type="button" class="modal-close-x" data-close-home-modal="" aria-label="Close">&times;</button>
+                <div class="modal-dossier-grid">
+                    <div class="modal-book-preview">
+                        <div class="tactile-book tone-indigo is-large">
+                            <span class="tactile-spine"></span>
+                            <div class="tactile-cover">
+                                <span class="book-source-ribbon">Open Library</span>
+                                <span class="tactile-year">1619</span>
+                                <h3 class="tactile-cover-title">Harmonia Mundi</h3>
+                                <span class="tactile-cover-rule"></span>
+                                <span class="tactile-cover-author">Johannes Kepler</span>
+                            </div>
+                            <span class="tactile-pages"></span>
+                        </div>
+                    </div>
+                    <div class="modal-dossier-info">
+                        <span class="book-eyebrow-sm">ARCHIVAL DOSSIER PREVIEW</span>
+                        <h3 id="modal-book-title">Harmonia Mundi (The Harmony of the World)</h3>
+                        <p class="modal-author-line">Johannes Kepler &bull; First Published 1619 &bull; Open Library ID:
+                            OL243519W</p>
+                        <p class="modal-synopsis">
+                            Johannes Kepler's landmark treatise connecting geometry, musical ratios, and planetary
+                            orbits
+                            in the third law of planetary motion.
+                        </p>
+                        <div class="modal-tag-row">
+                            <span>Astronomy</span>
+                            <span>Geometry</span>
+                            <span>17th Century</span>
+                            <span>Public Domain</span>
+                        </div>
+                        <div class="modal-cta-row">
+                            <a href="reader.html?title=Harmonia%20Mundi&author=Johannes%20Kepler&key=/works/OL243519W&source=Open%20Library"
+                                class="btn-primary-wax">Read Inside Archive</a>
+                            <button type="button" class="btn-secondary-vellum" data-close-home-modal="">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <aside id="reading-desk-drawer" class="archival-modal" role="dialog" aria-modal="true"
+            aria-labelledby="desk-drawer-title" hidden>
+            <div class="modal-backdrop-close" data-close-home-modal="reading-desk-drawer"></div>
+            <div class="modal-parchment-card is-narrow">
+                <button type="button" class="modal-close-x" data-close-home-modal="reading-desk-drawer"
+                    aria-label="Close">&times;</button>
+                <span class="book-eyebrow-sm">EX LIBRIS &bull; PERSONAL DESK</span>
+                <h3 id="desk-drawer-title">Your Saved Reading Desk</h3>
+                <p class="desk-intro" id="home-desk-empty-msg">No saved books yet. Bookmark any volume from the Library
+                    or Reading Wings to keep it here.</p>
+                <ul class="saved-desk-list" id="home-saved-desk-list"></ul>
+                <div class="modal-cta-row">
+                    <button type="button" id="home-clear-desk-btn" class="btn-secondary-vellum is-hidden">Clear
+                        Desk</button>
+                    <a href="collection.html" class="btn-primary-wax">Explore Library</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <img src="./assets/images/black-halftone-dots-curved-waveform-pattern-isolated-on-transparent-background-for-comic-book-print-layouts-png.webp"
+                alt="" class="footer-halftone" loading="lazy" decoding="async" aria-hidden="true">
+            <div class="container-wide footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo-row">
+                        <img src="./assets/images/owlewithbooks2.webp" alt="ACSA Credil Crest" width="58" height="58"
+                            loading="lazy" decoding="async">
+                        <div>
+                            <h3>ACSA Credil</h3>
+                            <span>Living Nostalgic Book Archive</span>
+                        </div>
+                    </div>
+                    <p>
+                        Built with HTML5, CSS3 &amp; JavaScript to celebrate open-access knowledge from Open Library,
+                        Internet Archive, and Project Gutenberg.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Reading Wings</h4>
+                    <ul>
+                        <li><a href="#home">Grand Reading Desk</a></li>
+                        <li><a href="#featured-book">Open Manuscript</a></li>
+                        <li><a href="collection.html">Live Book Wings</a></li>
+                        <li><a href="loader.html">3D Book Loader</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Archive Info</h4>
+                    <ul>
+                        <li><a href="#about-archive">About Archive</a></li>
+                        <li><a href="#features">Reading Room Features</a></li>
+                        <li><a href="#team">About Our Team</a></li>
+                        <li><a href="#reading-desk-drawer">Saved Reading Desk</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col footer-colophon-note">
+                    <h4>Colophon</h4>
+                    <p>Set in Cormorant Garamond, Indie Flower &amp; Stalemate on warm vellum.</p>
+                    <a href="#home" class="back-to-top-btn">&uarr; Return to Title Page</a>
+                </div>
+            </div>
+            <div class="footer-bottom-bar">
+                <span>ACSA Credil &bull; Digital Library Archive</span>
+                <span>Open Library, Internet Archive &amp; Project Gutenberg</span>
+            </div>
+        </footer>
+    </div>
+    <script defer src="./js/navigation.js"></script>
+</body>
+
+</html>

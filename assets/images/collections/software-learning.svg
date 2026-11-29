@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" width="360" height="320">
+  <defs>
+    <linearGradient id="leatherA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8B5A36"/>
+      <stop offset="100%" stop-color="#4A2C16"/>
+    </linearGradient>
+    <linearGradient id="clothBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3C546E"/>
+      <stop offset="100%" stop-color="#1D2B3A"/>
+    </linearGradient>
+    <linearGradient id="vellum" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF0D8"/>
+      <stop offset="100%" stop-color="#DEC69B"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EED18B"/>
+      <stop offset="55%" stop-color="#B8873D"/>
+      <stop offset="100%" stop-color="#6B4A1B"/>
+    </linearGradient>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#2D1F14" stroke-width="0.6" opacity="0.22"/>
+    </pattern>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="182" cy="282" rx="135" ry="18" fill="#382719" opacity="0.16"/>
+
+  <!-- Bottom heavy engineering manual -->
+  <path d="M46 218 L194 268 L314 214 L168 172 Z" fill="url(#leatherA)" stroke="#23170E" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M46 218 L46 246 L194 294 L194 268 Z" fill="#5A371E" stroke="#23170E" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M194 268 L314 214 L314 240 L194 294 Z" fill="url(#vellum)" stroke="#23170E" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M197 274 L310 222 M197 281 L310 229 M197 288 L310 236" stroke="#795438" stroke-width="1" opacity="0.7"/>
+  <path d="M72 227 L72 254 M102 237 L102 264 M134 247 L134 274 M164 257 L164 284" stroke="#D4A95B" stroke-width="2" opacity="0.75"/>
+
+  <!-- Upper slate blueprint manual -->
+  <path d="M62 174 L192 216 L298 168 L170 132 Z" fill="url(#clothBlue)" stroke="#23170E" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M62 174 L62 198 L192 240 L192 216 Z" fill="#1F2D3D" stroke="#23170E" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M192 216 L298 168 L298 190 L192 240 Z" fill="url(#vellum)" stroke="#23170E" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M195 223 L294 176 M195 230 L294 183" stroke="#795438" stroke-width="1" opacity="0.65"/>
+
+  <!-- Unrolled technical blueprint sheet -->
+  <path d="M104 152 Q178 134 258 158 L234 198 Q166 176 92 188 Z" fill="#E8EEF2" stroke="#23170E" stroke-width="1.8"/>
+  <g stroke="#395B7A" stroke-width="1" opacity="0.75" fill="none">
+    <rect x="132" y="152" width="52" height="24" transform="rotate(8 158 164)"/>
+    <circle cx="204" cy="168" r="14"/>
+    <circle cx="204" cy="168" r="6"/>
+    <line x1="126" y1="170" x2="230" y2="182" stroke-dasharray="3 2"/>
+  </g>
+
+  <!-- Brass Astrolabe / Ring System -->
+  <g transform="translate(178 96)">
+    <circle cx="0" cy="0" r="56" fill="none" stroke="url(#brass)" stroke-width="7"/>
+    <circle cx="0" cy="0" r="59" fill="none" stroke="#23170E" stroke-width="1.8"/>
+    <circle cx="0" cy="0" r="52" fill="none" stroke="#23170E" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="38" fill="none" stroke="url(#brass)" stroke-width="3.5"/>
+    <circle cx="0" cy="0" r="38" fill="url(#hatch)"/>
+    <!-- Degree ticks -->
+    <g stroke="#23170E" stroke-width="1.2">
+      <line x1="0" y1="-56" x2="0" y2="-49"/><line x1="0" y1="49" x2="0" y2="56"/>
+      <line x1="-56" y1="0" x2="-49" y2="0"/><line x1="49" y1="0" x2="56" y2="0"/>
+      <line x1="-39" y1="-39" x2="-34" y2="-34"/><line x1="34" y1="34" x2="39" y2="39"/>
+      <line x1="39" y1="-39" x2="34" y2="-34"/><line x1="-34" y1="34" x2="-39" y2="39"/>
+    </g>
+    <!-- Astrolabe rete & pointer -->
+    <line x1="-46" y1="-18" x2="46" y2="18" stroke="#23170E" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="-46" y1="-18" x2="46" y2="18" stroke="url(#brass)" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="7" fill="url(#brass)" stroke="#23170E" stroke-width="1.8"/>
+    <!-- Crown ring -->
+    <circle cx="0" cy="-68" r="9" fill="none" stroke="url(#brass)" stroke-width="3.5"/>
+    <circle cx="0" cy="-68" r="10.5" fill="none" stroke="#23170E" stroke-width="1.4"/>
+  </g>
+
+  <!-- Drafting Compass resting across right side -->
+  <g transform="translate(244 134) rotate(28)">
+    <line x1="0" y1="0" x2="-18" y2="92" stroke="#23170E" stroke-width="5" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="-18" y2="92" stroke="url(#brass)" stroke-width="2.8" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="18" y2="92" stroke="#23170E" stroke-width="5" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="18" y2="92" stroke="url(#brass)" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M-10 46 Q0 52 10 46" fill="none" stroke="#23170E" stroke-width="2"/>
+    <circle cx="0" cy="0" r="8" fill="url(#brass)" stroke="#23170E" stroke-width="1.8"/>
+  </g>
+</svg>
+

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" width="360" height="320">
+  <defs>
+    <linearGradient id="dossierLeather" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5B4230"/>
+      <stop offset="100%" stop-color="#291B12"/>
+    </linearGradient>
+    <linearGradient id="brassGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2D48A"/>
+      <stop offset="55%" stop-color="#B9873B"/>
+      <stop offset="100%" stop-color="#694717"/>
+    </linearGradient>
+    <radialGradient id="lensGlass" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.88"/>
+      <stop offset="70%" stop-color="#C8D7DE" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#8AA0AA" stop-opacity="0.65"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="180" cy="280" rx="135" ry="18" fill="#2A1D13" opacity="0.18"/>
+
+  <!-- Detective casebook folio -->
+  <path d="M52 204 L196 254 L310 202 L168 158 Z" fill="url(#dossierLeather)" stroke="#1E130B" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M52 204 L52 234 L196 282 L196 254 Z" fill="#322116" stroke="#1E130B" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M196 254 L310 202 L310 230 L196 282 Z" fill="#F2E4C8" stroke="#1E130B" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M200 262 L306 212 M200 270 L306 220" stroke="#795438" stroke-width="1"/>
+
+  <!-- Evidence clue slip peeking from pages -->
+  <path d="M214 196 L278 172 L292 192 L228 216 Z" fill="#FAF2DC" stroke="#5A3B24" stroke-width="1.5"/>
+  <line x1="226" y1="198" x2="270" y2="181" stroke="#6E2626" stroke-width="1.2" stroke-dasharray="4 2"/>
+
+  <!-- Antique Brass Pocket Watch & Chain -->
+  <path d="M126 164 Q96 196 124 220 Q154 240 184 216" fill="none" stroke="url(#brassGold)" stroke-width="3" stroke-dasharray="4 3"/>
+  <g transform="translate(106 140)">
+    <circle cx="0" cy="-34" r="6" fill="none" stroke="url(#brassGold)" stroke-width="3"/>
+    <rect x="-4" y="-28" width="8" height="6" fill="url(#brassGold)" stroke="#23170E" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="28" fill="url(#brassGold)" stroke="#23170E" stroke-width="2"/>
+    <circle cx="0" cy="0" r="21" fill="#FAF2DE" stroke="#5A3B24" stroke-width="1.3"/>
+    <line x1="0" y1="0" x2="0" y2="-13" stroke="#23170E" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="10" y2="5" stroke="#6E2626" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="2.2" fill="#23170E"/>
+  </g>
+
+  <!-- Ivory-handled Magnifying Glass -->
+  <g transform="translate(202 114) rotate(-28)">
+    <!-- Handle -->
+    <rect x="-7" y="44" width="14" height="68" rx="6" fill="#EDE0C2" stroke="#23170E" stroke-width="2"/>
+    <rect x="-8" y="40" width="16" height="9" rx="2" fill="url(#brassGold)" stroke="#23170E" stroke-width="1.6"/>
+    <!-- Brass Rim & Lens -->
+    <circle cx="0" cy="0" r="42" fill="url(#brassGold)" stroke="#23170E" stroke-width="2.2"/>
+    <circle cx="0" cy="0" r="35" fill="url(#lensGlass)" stroke="#382719" stroke-width="1.5"/>
+    <!-- Subtle lens glint -->
+    <path d="M-20 -14 Q-8 -26 12 -22" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+  </g>
+</svg>
+

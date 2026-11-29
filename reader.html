@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read Room</title>
+    <meta name="description" content="Read open-access books, classics, and archival study dossiers directly inside the ACSA Credil nostalgic two-page reader.">
+    <link rel="stylesheet" href="styles/home.css">
+    <link rel="stylesheet" href="styles/reader.css">
+</head>
+<body>
+    <input type="checkbox" id="lamp-toggle" class="visually-hidden-input" aria-label="Toggle Candlelight Reading Mode">
+
+    <div class="archive-shell reader-shell" data-paper-mode="vellum" data-font-mode="serif">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <div class="candle-vignette" aria-hidden="true"></div>
+
+        <!-- Header -->
+        <header class="site-header">
+            <nav class="main-nav" aria-label="Primary Archive Navigation">
+                <a href="home.html" class="brand-crest">
+                    <div class="brand-emblem">
+                        <img src="./assets/images/owlewithbooks2.webp" alt="ACSA Credil Owl Crest">
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-name">ACSA Credil</span>
+                        <span class="brand-tagline">The Reading Room</span>
+                    </div>
+                </a>
+
+                <input type="checkbox" id="nav-drawer-toggle" class="visually-hidden-input">
+                <label for="nav-drawer-toggle" class="nav-burger" aria-label="Toggle Menu">
+                    <span></span><span></span><span></span>
+                </label>
+
+                <ul class="nav-links">
+                    <li><a href="home.html" class="nav-link">Home</a></li>
+                    <li><a href="collection.html" class="nav-link">Library</a></li>
+                    <li><a href="reader.html" class="nav-link is-active">Read Room</a></li>
+                    <li><a href="home.html#about-archive" class="nav-link">About Archive</a></li>
+                    <li><a href="home.html#features" class="nav-link">Feature</a></li>
+                    <li><a href="home.html#team" class="nav-link">About Our Team</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <label for="lamp-toggle" class="lamp-pill" title="Toggle Candlelight Mode">
+                        <span class="lamp-flame" aria-hidden="true"></span>
+                        <span class="lamp-label-day">Candlelight</span>
+                        <span class="lamp-label-night">Daylight</span>
+                    </label>
+                    <button type="button" id="toggle-shelf-drawer" class="tome-replay-btn">
+                        <span>&#9776; Switch Book</span>
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <main class="reader-main">
+            <div class="container-wide">
+                <!-- Reader toolbar -->
+                <section class="reader-toolbar" aria-label="Reading Controls">
+                    <div class="toolbar-book-meta">
+                        <span class="wing-eyebrow" id="reader-content-kind">LOADING FOLIO...</span>
+                        <h1 id="reader-book-title">Opening Manuscript...</h1>
+                        <p id="reader-book-author">ACSA Credil Archive</p>
+                    </div>
+
+                    <div class="toolbar-controls">
+                        <div class="control-group" role="group" aria-label="Reader View Mode">
+                            <button type="button" class="ctrl-btn is-active" data-view-mode="spread">Manuscript Spread</button>
+                            <button type="button" class="ctrl-btn is-hidden" id="scan-mode-btn" data-view-mode="scan">Scanned Folio View</button>
+                        </div>
+
+                        <div class="control-group" role="group" aria-label="Font Size">
+                            <button type="button" class="ctrl-btn" id="font-dec-btn" title="Decrease font size">A&minus;</button>
+                            <button type="button" class="ctrl-btn" id="font-inc-btn" title="Increase font size">A+</button>
+                        </div>
+
+                        <div class="control-group" role="group" aria-label="Font Style">
+                            <button type="button" class="ctrl-btn is-active" data-font-choice="serif">Serif</button>
+                            <button type="button" class="ctrl-btn" data-font-choice="script">Script</button>
+                            <button type="button" class="ctrl-btn" data-font-choice="clean">Sans</button>
+                        </div>
+
+                        <div class="control-group">
+                            <button type="button" class="ctrl-btn" id="toggle-notes-btn">&#9998; Marginalia</button>
+                            <a href="collection.html" class="ctrl-btn">&larr; Back to Wings</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Two-page spread & marginalia -->
+                <div class="lectern-layout" id="lectern-layout">
+                    <!-- Text / Manuscript Two-Page Spread -->
+                    <section class="book-lectern" id="spread-view" aria-label="Two-Page Book Reader">
+                        <div class="reader-loading-overlay" id="reader-loading">
+                            <div class="ink-spinner" aria-hidden="true"></div>
+                            <p class="loading-handwriting">Setting pages upon the reading lectern...</p>
+                        </div>
+
+                        <div class="open-codex" id="open-codex">
+                            <!-- Left Page -->
+                            <article class="codex-page codex-left">
+                                <header class="codex-head">
+                                    <span id="left-running-title">ACSA CREDIL</span>
+                                    <span id="left-page-num">p. 1</span>
+                                </header>
+                                <div class="codex-body" id="left-page-content"></div>
+                                <footer class="codex-foot">
+                                    <button type="button" id="prev-spread-btn" class="page-turn-btn">
+                                        &larr; Previous Page
+                                    </button>
+                                </footer>
+                            </article>
+
+                            <div class="codex-gutter" aria-hidden="true"></div>
+
+                            <!-- Right Page -->
+                            <article class="codex-page codex-right">
+                                <header class="codex-head">
+                                    <span id="right-running-chapter">OPEN ARCHIVE</span>
+                                    <span id="right-page-num">p. 2</span>
+                                </header>
+                                <div class="codex-body" id="right-page-content"></div>
+                                <footer class="codex-foot is-right">
+                                    <button type="button" id="next-spread-btn" class="page-turn-btn">
+                                        Next Page &rarr;
+                                    </button>
+                                </footer>
+                            </article>
+                        </div>
+
+                        <!-- Progress Bar & External Source Link -->
+                        <div class="reader-progress-bar">
+                            <span id="progress-label">Spread 1 of 1</span>
+                            <div class="progress-track">
+                                <div class="progress-fill" id="progress-fill"></div>
+                            </div>
+                            <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer" id="external-source-link" class="source-ext-link">
+                                Open Original Record &nearr;
+                            </a>
+                        </div>
+                    </section>
+
+                    <!-- Scanned Folio (Internet Archive BookReader Embed) -->
+                    <section class="scan-lectern is-hidden" id="scan-view" aria-label="Scanned Folio Viewer">
+                        <div class="scan-banner">
+                            <span>Embedded Internet Archive Scanned Edition &mdash; If a volume is borrow-restricted, open it directly on Archive.org.</span>
+                            <a href="#" target="_blank" rel="noopener noreferrer" id="scan-external-link" class="btn-outline-small">Open in New Tab &nearr;</a>
+                        </div>
+                        <iframe id="ia-embed-frame"
+                                title="Internet Archive BookReader"
+                                src="about:blank"
+                                allowfullscreen
+                                loading="lazy"></iframe>
+                    </section>
+
+                    <!-- Personal Marginalia Side Notebook -->
+                    <aside class="marginalia-drawer is-hidden" id="marginalia-drawer" aria-label="Personal Marginalia Notes">
+                        <div class="marginalia-header">
+                            <img src="./assets/images/purple-feather-quill-and-ink-bottle-symbol-of-writing-creativity-and-artistic-expression-isolated-on-transparent-background-png.png"
+                                 alt="" width="48" height="48">
+                            <div>
+                                <h3>Reader's Marginalia</h3>
+                                <span>Saved automatically per book</span>
+                            </div>
+                        </div>
+
+                        <textarea id="marginalia-input"
+                                  rows="10"
+                                  placeholder="Jot quotes, study insights, or page reflections here..."></textarea>
+                        <div class="marginalia-footer">
+                            <span id="marginalia-status">Ready for notes</span>
+                            <button type="button" id="clear-notes-btn" class="desk-mini-btn">Clear</button>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </main>
+
+        <!-- Quick Book Switcher Drawer -->
+        <aside id="shelf-switcher-modal" class="archival-modal js-modal" role="dialog" aria-modal="true" aria-labelledby="switcher-title" hidden>
+            <div class="modal-backdrop-close" data-close-switcher></div>
+            <div class="modal-parchment-card is-narrow">
+                <button type="button" class="modal-close-x" data-close-switcher aria-label="Close">&times;</button>
+                <span class="folio-eyebrow-sm">THE READING LECTERN</span>
+                <h3 id="switcher-title">Choose a Volume to Read</h3>
+                <p class="desk-intro">Pick from built-in public-domain folios &amp; study guides, or your saved Reading Desk books:</p>
+
+                <h4 class="switcher-subhead">Featured Readable Folios</h4>
+                <ul class="saved-desk-list" id="builtin-books-list"></ul>
+
+                <h4 class="switcher-subhead">Your Saved Reading Desk</h4>
+                <ul class="saved-desk-list" id="saved-reader-list"></ul>
+            </div>
+        </aside>
+    </div>
+
+    <script defer src="./js/navigation.js"></script>
+    <script defer src="./js/services/bookReaderService.js"></script>
+    <script defer src="./js/reader.js"></script>
+</body>
+</html>
+

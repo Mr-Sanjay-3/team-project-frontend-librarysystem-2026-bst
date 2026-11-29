@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading ...</title>
+    <link rel="stylesheet" href="styles/loader.css">  
+</head>
+<body>
+    <div class="imgLoader"></div>
+
+<div class="container">
+
+  <h1 class="title">
+    Enter Book <br>Archive
+  </h1>
+
+  <div class="loading">
+    Loading ...
+  </div>
+
+  <div class="book">
+    <div class="gap"></div>
+    <div class="pages">
+      <div class="page"></div>
+      <div class="page"></div>
+      <div class="page"></div>
+      <div class="page"></div>
+      <div class="page"></div>
+      <div class="page"></div>
+    </div>
+    <div class="flips">
+      <div class="flip flip1">
+        <div class="flip flip2">
+          <div class="flip flip3">
+            <div class="flip flip4">
+              <div class="flip flip5">
+                <div class="flip flip6">
+                  <div class="flip flip7"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('embed') === '1') return;
+
+    try {
+      sessionStorage.setItem('acsa_credil_site_loaded_v1', '1');
+    } catch (e) {}
+
+    setTimeout(function () {
+      document.body.classList.add('is-leaving');
+      setTimeout(function () {
+        window.location.replace('home.html?entered=1');
+      }, 450);
+    }, 2600);
+  })();
+</script>
+</body>
+</html>

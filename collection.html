@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections — ACSA Living Book Archive</title>
+    <meta name="description"
+        content="Explore curated book wings — Tech Stack, Ethical Hacking, Software Learning, Drama, Horror, Romance, Mystery, and Science — fetched live from Open Library and Gutendex.">
+    <link rel="stylesheet" href="styles/home.css">
+    <link rel="stylesheet" href="styles/collection.css">
+</head>
+
+<body>
+    <!-- Candlelight Reading Mode Switch -->
+    <input type="checkbox" id="lamp-toggle" class="visually-hidden-input" aria-label="Toggle Candlelight Reading Mode">
+
+    <div class="archive-shell">
+        <div class="paper-grain" aria-hidden="true"></div>
+        <div class="candle-vignette" aria-hidden="true"></div>
+
+        <!-- Header -->
+        <header class="site-header">
+            <nav class="main-nav" aria-label="Primary Archive Navigation">
+                <a href="home.html" class="brand-crest">
+                    <div class="brand-emblem">
+                        <img src="./assets/images/owlewithbooks2.webp" alt="ACSA Credil Owl Crest">
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-name">ACSA Credil</span>
+                        <span class="brand-tagline">Open Folio Archive</span>
+                    </div>
+                </a>
+
+                <input type="checkbox" id="nav-drawer-toggle" class="visually-hidden-input">
+                <label for="nav-drawer-toggle" class="nav-burger" aria-label="Toggle Menu">
+                    <span></span><span></span><span></span>
+                </label>
+
+                <ul class="nav-links">
+                    <li><a href="home.html" class="nav-link">Home</a></li>
+                    <li><a href="collection.html" class="nav-link is-active">Library</a></li>
+                    <li><a href="reader.html" class="nav-link">Read Room</a></li>
+                    <li><a href="home.html#about-archive" class="nav-link">About Archive</a></li>
+                    <li><a href="home.html#team" class="nav-link">About Our Team</a></li>
+                    <li><a href="home.html#features" class="nav-link">Feature</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <label for="lamp-toggle" class="lamp-pill"
+                        title="Switch between Daylight Vellum and Candlelight Study">
+                        <span class="lamp-flame" aria-hidden="true"></span>
+                        <span class="lamp-label-day">Candlelight</span>
+                        <span class="lamp-label-night">Daylight</span>
+                    </label>
+                    <button type="button" id="open-desk-btn" class="desk-pill" title="Open Saved Reading Desk">
+                        <span>Reading Desk</span>
+                        <span class="desk-count" id="desk-count-badge">00</span>
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Hero & search -->
+            <section class="collection-hero">
+                <div class="container-wide collection-hero-inner">
+
+                    <h1 class="collection-title">
+                        Browse by
+                        <span class="collection-title-script">Book Wing</span>
+                        &amp; Discipline
+                    </h1>
+
+                    <p class="collection-lead">
+                        Select any archival wing below &mdash; from <strong>Tech Stack &amp; Ethical Hacking</strong>
+                        learning manuals to <strong>Drama, Horror, Romance &amp; Mystery</strong> &mdash; to summon
+                        live volumes directly from <em>Open Library</em> and <em>Project Gutenberg (Gutendex)</em>.
+                    </p>
+
+                    <form id="collection-search-form" class="catalog-search-box collection-search" role="search">
+                        <div class="search-brass-rim">
+                            <span class="search-icon" aria-hidden="true">&#9906;</span>
+                            <input type="search" id="collection-search-input" name="q"
+                                placeholder="Search any book, tech stack, ethical hacking, Python, Dracula, Shakespeare..."
+                                autocomplete="off">
+                            <button type="submit" class="search-submit-btn">Fetch Folios</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Book type wings -->
+            <section class="wings-directory-section" aria-labelledby="wings-heading">
+                <div class="container-wide">
+                    <div class="wings-header-row">
+                        <div>
+                            <span class="section-kicker">CURATED BOOK TYPES</span>
+                            <h2 id="wings-heading" class="section-heading">Choose a Reading Wing</h2>
+                        </div>
+                        <p class="wings-instruction">
+                            Click any card below to load live books of that discipline onto the shelf.
+                        </p>
+                    </div>
+
+                    <div class="category-cards-grid" id="category-cards-grid">
+                        <!-- Dynamically rendered from js/data/categories.js -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live books shelf -->
+            <section id="books-shelf-section" class="live-shelf-section" aria-live="polite">
+                <div class="container-wide">
+                    <div class="active-wing-bar">
+                        <div class="active-wing-meta">
+                            <span class="wing-eyebrow" id="active-wing-kicker">ACTIVE ARCHIVE SHELF</span>
+                            <h2 id="active-wing-title">Tech Stack &amp; Coding</h2>
+                            <p id="active-wing-desc">Select a wing above or refine by sub-topic below to summon live
+                                books.</p>
+                        </div>
+                        <div class="api-telemetry" id="api-telemetry">
+                            <span class="telemetry-pill" id="telemetry-ol">Open Library: &mdash;</span>
+                            <span class="telemetry-pill" id="telemetry-gx">Gutendex: &mdash;</span>
+                        </div>
+                    </div>
+
+                    <!-- Sub-topic Chips for Active Category -->
+                    <div class="subtopics-row" id="subtopics-row" aria-label="Refine by sub-topic">
+                        <!-- Populated dynamically -->
+                    </div>
+
+                    <!-- Loading State -->
+                    <div class="shelf-loading-state is-hidden" id="shelf-loading-state">
+                        <div class="ink-spinner" aria-hidden="true"></div>
+                        <p class="loading-handwriting">Summoning folios from Open Library &amp; Gutendex...</p>
+                    </div>
+
+                    <!-- Warning / Status Banner -->
+                    <div class="shelf-notice is-hidden" id="shelf-notice"></div>
+
+                    <!-- Live Books Grid -->
+                    <div class="collection-books-grid" id="collection-books-grid">
+                        <!-- Populated dynamically from Open Library + Gutendex -->
+                    </div>
+
+                    <!-- Pagination / Load More -->
+                    <div class="load-more-row">
+                        <button type="button" id="load-more-btn" class="btn-primary-wax is-hidden">
+                            <span>Load More Folios</span>
+                            <span class="arrow-glide">&darr;</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Book details modal -->
+        <aside id="live-folio-modal" class="archival-modal js-modal" role="dialog" aria-modal="true"
+            aria-labelledby="modal-book-title" hidden>
+            <div class="modal-backdrop-close" data-close-modal="live-folio-modal"></div>
+            <div class="modal-parchment-card">
+                <button type="button" class="modal-close-x" data-close-modal="live-folio-modal"
+                    aria-label="Close">&times;</button>
+                <div class="modal-dossier-grid">
+                    <div class="modal-book-preview" id="modal-cover-slot"></div>
+                    <div class="modal-dossier-info">
+                        <span class="folio-eyebrow-sm" id="modal-source-eyebrow">OPEN LIBRARY FOLIO</span>
+                        <h3 id="modal-book-title">Book Title</h3>
+                        <p class="modal-author-line" id="modal-book-author">Author &bull; Year</p>
+                        <p class="modal-synopsis" id="modal-book-summary"></p>
+                        <div class="modal-tag-row" id="modal-book-subjects"></div>
+                        <div class="modal-cta-row">
+                            <a href="#" target="_blank" rel="noopener noreferrer" id="modal-read-link"
+                                class="btn-primary-wax">
+                                Read / Open Source &rarr;
+                            </a>
+                            <a href="#" target="_blank" rel="noopener noreferrer" id="modal-download-link"
+                                class="btn-secondary-vellum is-hidden">
+                                Download / Archive
+                            </a>
+                            <button type="button" id="modal-save-btn" class="btn-secondary-vellum">
+                                Save to Reading Desk
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Reading desk drawer -->
+        <aside id="desk-modal" class="archival-modal js-modal" role="dialog" aria-modal="true"
+            aria-labelledby="desk-modal-title" hidden>
+            <div class="modal-backdrop-close" data-close-modal="desk-modal"></div>
+            <div class="modal-parchment-card is-narrow">
+                <button type="button" class="modal-close-x" data-close-modal="desk-modal"
+                    aria-label="Close">&times;</button>
+                <span class="folio-eyebrow-sm">EX LIBRIS &bull; PERSONAL DESK</span>
+                <h3 id="desk-modal-title">Your Saved Reading Desk</h3>
+                <p class="desk-intro" id="desk-empty-msg">No folios saved yet. Click the heart icon on any volume to
+                    bookmark it here.</p>
+                <ul class="saved-desk-list" id="saved-desk-list"></ul>
+                <div class="modal-cta-row">
+                    <button type="button" id="clear-desk-btn" class="btn-secondary-vellum is-hidden">Clear Desk</button>
+                    <button type="button" class="btn-primary-wax" data-close-modal="desk-modal">Continue
+                        Browsing</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <img src="./assets/images/black-halftone-dots-curved-waveform-pattern-isolated-on-transparent-background-for-comic-book-print-layouts-png.webp"
+                alt="" class="footer-halftone" aria-hidden="true">
+            <div class="container-wide footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo-row">
+                        <img src="./assets/images/owlewithbooks2.webp" alt="ACSA Credil Crest" width="58" height="58">
+                        <div>
+                            <h3>ACSA Open Book Archive</h3>
+                            <span>Living Nostalgic Book Archive</span>
+                        </div>
+                    </div>
+                    <p>
+                        Federating Open Library and Project Gutenberg (Gutendex) into a tactile, human-centered reading
+                        room.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="home.html">Grand Reading Desk</a></li>
+                        <li><a href="collection.html">Book Wings Collection</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Live Data Sources</h4>
+                    <ul>
+                        <li><a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library
+                                API</a></li>
+                        <li><a href="https://gutendex.com" target="_blank" rel="noopener noreferrer">Gutendex
+                                (Gutenberg)</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col footer-colophon-note">
+                    <h4>Colophon</h4>
+                    <p>All 8 wing plates crafted exclusively for the Collection Directory.</p>
+                    <a href="#top" class="back-to-top-btn"
+                        onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">&uarr; Back to Top</a>
+                </div>
+            </div>
+
+        </footer>
+    </div>
+
+    <script defer src="./js/navigation.js"></script>
+    <script defer src="./js/data/categories.js"></script>
+    <script defer src="./js/services/bookApiService.js"></script>
+    <script defer src="./js/collection.js"></script>
+</body>
+
+</html>

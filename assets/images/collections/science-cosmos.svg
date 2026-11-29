@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" width="360" height="320">
+  <defs>
+    <linearGradient id="atlasCover" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#355242"/>
+      <stop offset="100%" stop-color="#1B2B22"/>
+    </linearGradient>
+    <linearGradient id="brassTube" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2D791"/>
+      <stop offset="50%" stop-color="#C08F42"/>
+      <stop offset="100%" stop-color="#704E1B"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="180" cy="282" rx="135" ry="18" fill="#23170E" opacity="0.16"/>
+
+  <!-- Star Atlas Folio -->
+  <path d="M50 212 L198 260 L314 208 L170 166 Z" fill="url(#atlasCover)" stroke="#17221B" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M50 212 L50 242 L198 288 L198 260 Z" fill="#1F3127" stroke="#17221B" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M198 260 L314 208 L314 236 L198 288 Z" fill="#FAF0DA" stroke="#17221B" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M202 268 L310 218 M202 276 L310 226" stroke="#795438" stroke-width="1"/>
+
+  <!-- Celestial Armillary Sphere on left -->
+  <g transform="translate(114 134)">
+    <path d="M-24 62 L24 62 L16 50 L-16 50 Z" fill="url(#brassTube)" stroke="#23170E" stroke-width="1.8"/>
+    <line x1="0" y1="36" x2="0" y2="50" stroke="#23170E" stroke-width="4"/>
+    <circle cx="0" cy="0" r="38" fill="none" stroke="url(#brassTube)" stroke-width="4"/>
+    <circle cx="0" cy="0" r="38" fill="none" stroke="#23170E" stroke-width="1.4"/>
+    <ellipse cx="0" cy="0" rx="37" ry="14" transform="rotate(-24)" fill="none" stroke="url(#brassTube)" stroke-width="3"/>
+    <ellipse cx="0" cy="0" rx="15" ry="37" transform="rotate(18)" fill="none" stroke="#23170E" stroke-width="1.4"/>
+    <circle cx="0" cy="0" r="9" fill="#3B5B78" stroke="#23170E" stroke-width="1.6"/>
+  </g>
+
+  <!-- Brass Tabletop Telescope on right -->
+  <g transform="translate(220 132)">
+    <!-- Tripod legs -->
+    <line x1="0" y1="8" x2="-26" y2="66" stroke="#4D301A" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="0" y1="8" x2="26" y2="66" stroke="#4D301A" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="0" y1="8" x2="0" y2="70" stroke="#382211" stroke-width="4" stroke-linecap="round"/>
+    <!-- Optical tube -->
+    <g transform="rotate(-24)">
+      <rect x="-52" y="-12" width="114" height="22" rx="4" fill="url(#brassTube)" stroke="#23170E" stroke-width="2"/>
+      <rect x="-66" y="-8" width="18" height="14" rx="2" fill="#2A1D13" stroke="#23170E" stroke-width="1.6"/>
+      <rect x="54" y="-15" width="14" height="28" rx="3" fill="url(#brassTube)" stroke="#23170E" stroke-width="2"/>
+      <ellipse cx="68" cy="-1" rx="3" ry="12" fill="#9BC3D4" stroke="#23170E" stroke-width="1.2"/>
+    </g>
+    <circle cx="0" cy="6" r="6" fill="url(#brassTube)" stroke="#23170E" stroke-width="1.6"/>
+  </g>
+
+  <!-- Engraved stars & constellation arcs -->
+  <g stroke="#B88A44" fill="#B88A44" opacity="0.8">
+    <circle cx="176" cy="52" r="2.2"/><circle cx="204" cy="40" r="1.8"/>
+    <circle cx="234" cy="58" r="2.4"/><circle cx="264" cy="46" r="1.6"/>
+    <polyline points="176,52 204,40 234,58 264,46" fill="none" stroke-width="1" stroke-dasharray="3 3"/>
+  </g>
+</svg>
+

@@ -1,0 +1,486 @@
+/* Collections directory and live shelf styles */
+
+.is-hidden {
+  display: none !important;
+}
+
+/* Collection Hero */
+.collection-hero {
+  padding: 2.8rem 0 2.4rem;
+  border-bottom: 1px solid var(--card-border);
+  background: radial-gradient(circle at 50% 0%, rgba(250, 242, 224, 0.72), transparent 68%);
+}
+
+#lamp-toggle:checked ~ .archive-shell .collection-hero {
+  background: radial-gradient(circle at 50% 0%, rgba(214, 154, 72, 0.12), transparent 65%);
+}
+
+.collection-hero-inner {
+  text-align: center;
+  max-width: 840px;
+}
+
+.collection-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 4.6vw, 3.85rem);
+  line-height: 1.02;
+  color: var(--ink-deep);
+  margin-bottom: 0.9rem;
+}
+
+.collection-title-script {
+  font-family: var(--font-Stalemate);
+  font-weight: 400;
+  font-size: clamp(3.3rem, 6vw, 5rem);
+  color: var(--oxblood);
+  padding: 0 0.2rem;
+}
+
+#lamp-toggle:checked ~ .archive-shell .collection-title-script {
+  color: var(--brass);
+}
+
+.collection-lead {
+  font-size: 1.15rem;
+  color: var(--ink-muted);
+  max-width: 64ch;
+  margin: 0 auto 1.6rem;
+}
+
+.collection-search {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.collection-search .search-source-bar {
+  justify-content: center;
+}
+
+/* Category wing cards */
+.wings-directory-section {
+  padding: 3rem 0 2.8rem;
+}
+
+.wings-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.8rem;
+}
+
+.wings-header-row .section-heading {
+  margin-bottom: 0;
+}
+
+.wings-instruction {
+  font-family: var(--font-a);
+  font-size: 1rem;
+  color: var(--sepia);
+}
+
+.category-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.3rem;
+}
+
+.wing-select-card {
+  position: relative;
+  text-align: left;
+  background: var(--card-surface);
+  border: 1.5px solid var(--card-border);
+  border-radius: 16px;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: var(--shadow-ink);
+  transition: transform 0.35s var(--ease-editorial), border-color 0.28s ease, box-shadow 0.3s ease;
+  color: inherit;
+}
+
+.wing-select-card::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed rgba(184, 154, 106, 0.28);
+  border-radius: 11px;
+  pointer-events: none;
+}
+
+.wing-select-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--brass);
+}
+
+.wing-select-card.is-active {
+  border-color: var(--oxblood);
+  background: linear-gradient(160deg, var(--paper-light), var(--card-surface));
+  box-shadow: 0 20px 42px rgba(110, 38, 38, 0.22);
+}
+
+#lamp-toggle:checked ~ .archive-shell .wing-select-card.is-active {
+  border-color: var(--brass);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.65);
+}
+
+.wing-art-stage {
+  height: 158px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 60%, rgba(216, 193, 154, 0.42), rgba(250, 242, 224, 0.25) 75%);
+  display: grid;
+  place-items: center;
+  padding: 0.6rem;
+  overflow: hidden;
+}
+
+#lamp-toggle:checked ~ .archive-shell .wing-art-stage {
+  background: radial-gradient(circle at 50% 60%, rgba(250, 242, 224, 0.14), rgba(20, 14, 10, 0.4) 80%);
+}
+
+.wing-art-stage img {
+  max-height: 142px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 16px rgba(34, 22, 13, 0.22));
+  transition: transform 0.45s var(--ease-editorial);
+}
+
+.wing-select-card:hover .wing-art-stage img,
+.wing-select-card.is-active .wing-art-stage img {
+  transform: scale(1.07) translateY(-3px);
+}
+
+.wing-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.wing-num {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--sepia);
+}
+
+.wing-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(110, 38, 38, 0.1);
+  color: var(--oxblood);
+}
+
+#lamp-toggle:checked ~ .archive-shell .wing-pill {
+  background: rgba(214, 168, 94, 0.18);
+  color: var(--brass);
+}
+
+.wing-select-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  line-height: 1.12;
+  color: var(--ink-deep);
+}
+
+.wing-select-card p {
+  font-size: 0.92rem;
+  line-height: 1.42;
+  color: var(--ink-muted);
+  flex: 1;
+}
+
+.wing-card-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--card-border);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--oxblood);
+}
+
+#lamp-toggle:checked ~ .archive-shell .wing-card-cta {
+  color: var(--brass);
+}
+
+.wing-select-card.is-active .wing-card-cta::after {
+  content: "Active Wing";
+  font-family: var(--font-a);
+  font-size: 0.82rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--oxblood);
+  color: #FAF2E0;
+}
+
+/* Live books shelf */
+.live-shelf-section {
+  padding: 2.8rem 0 5rem;
+  border-top: 1px solid var(--card-border);
+  background: linear-gradient(180deg, rgba(216, 193, 154, 0.16), transparent 360px);
+}
+
+.active-wing-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-bottom: 1.35rem;
+}
+
+.wing-eyebrow {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--oxblood);
+  margin-bottom: 0.25rem;
+}
+
+#lamp-toggle:checked ~ .archive-shell .wing-eyebrow {
+  color: var(--brass);
+}
+
+.active-wing-meta h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  line-height: 1.08;
+  color: var(--ink-deep);
+}
+
+.active-wing-meta p {
+  color: var(--ink-muted);
+  font-size: 1.04rem;
+}
+
+.api-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.telemetry-pill {
+  padding: 0.34rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--card-surface);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+/* Sub-topic Filter Chips */
+.subtopics-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 2rem;
+}
+
+.subtopic-chip {
+  padding: 0.38rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  background: var(--card-surface);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.96rem;
+  transition: all 0.22s ease;
+}
+
+.subtopic-chip:hover,
+.subtopic-chip.is-active {
+  background: var(--ink);
+  color: var(--paper-light);
+  border-color: var(--ink);
+}
+
+/* Loading & Notices */
+.shelf-loading-state {
+  padding: 3.5rem 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ink-spinner {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3px solid rgba(184, 138, 68, 0.25);
+  border-top-color: var(--oxblood);
+  animation: rotateSeal 0.9s linear infinite;
+}
+
+.loading-handwriting {
+  font-family: var(--font-a);
+  font-size: 1.18rem;
+  color: var(--sepia);
+}
+
+.shelf-notice {
+  padding: 0.95rem 1.2rem;
+  border-radius: 10px;
+  border: 1px dashed var(--oxblood);
+  background: rgba(110, 38, 38, 0.08);
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+
+/* Live Fetched Book Cards Grid */
+.collection-books-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.45rem;
+}
+
+.live-book-card {
+  background: var(--card-surface);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 1.2rem 1.1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-ink);
+  transition: transform 0.35s var(--ease-editorial), border-color 0.28s ease;
+  animation: fadeRise 0.45s var(--ease-editorial) both;
+}
+
+.live-book-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--brass);
+}
+
+.live-cover-stage {
+  height: 224px;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+  margin-bottom: 0.95rem;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 60%, rgba(184, 154, 106, 0.22), transparent 72%);
+}
+
+.live-cover-frame {
+  position: relative;
+  width: 142px;
+  height: 198px;
+  border-radius: 4px 10px 10px 4px;
+  overflow: hidden;
+  box-shadow: 0 14px 26px rgba(24, 14, 7, 0.32);
+  transform: rotateY(-10deg);
+  transition: transform 0.45s var(--ease-editorial);
+  border: 1px solid rgba(184, 138, 68, 0.45);
+}
+
+.live-book-card:hover .live-cover-frame {
+  transform: rotateY(0deg) translateY(-4px) scale(1.03);
+}
+
+.live-cover-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover-source-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 0.14rem 0.48rem;
+  border-radius: 4px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FAF2E0;
+  background: rgba(34, 22, 13, 0.84);
+  border: 1px solid rgba(214, 168, 94, 0.55);
+}
+
+.cover-source-tag.is-gutendex {
+  background: rgba(53, 74, 57, 0.9);
+}
+
+.card-btn-save.is-saved {
+  background: var(--oxblood);
+  color: #FAF2E0;
+  border-color: var(--oxblood);
+}
+
+.load-more-row {
+  margin-top: 2.6rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* JS Controlled Modals */
+.archival-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.saved-desk-list li {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.desk-item-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.desk-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.desk-mini-btn {
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--card-border);
+  background: var(--paper-light);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.desk-mini-btn:hover {
+  background: var(--oxblood);
+  color: #FAF2E0;
+  border-color: var(--oxblood);
+}
+
+/* Responsive */
+@media (max-width: 1120px) {
+  .category-cards-grid,
+  .collection-books-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .category-cards-grid,
+  .collection-books-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
