@@ -412,3 +412,139 @@
   }
 }
 
+
+/* ─── Comprehensive mobile / tablet responsive additions ─── */
+
+@media (max-width: 620px) {
+  .reader-main {
+    padding: 1.2rem 0 2.5rem;
+  }
+
+  .reader-toolbar {
+    padding: 0.85rem 1rem;
+    gap: 0.75rem;
+    border-radius: 12px;
+    margin-bottom: 1.1rem;
+  }
+
+  .toolbar-book-meta h1 {
+    font-size: clamp(1.1rem, 5vw, 1.45rem);
+  }
+
+  .toolbar-book-meta p {
+    font-size: 0.88rem;
+  }
+
+  .toolbar-controls {
+    gap: 0.45rem;
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .toolbar-controls::-webkit-scrollbar {
+    display: none;
+  }
+
+  .control-group {
+    flex-shrink: 0;
+  }
+
+  .ctrl-btn {
+    padding: 0.36rem 0.6rem;
+    font-size: 0.84rem;
+    min-height: 36px;
+    white-space: nowrap;
+  }
+
+  .open-codex {
+    padding: 8px;
+    border-radius: 12px;
+    gap: 8px;
+    min-height: auto;
+    grid-template-columns: 1fr;
+  }
+
+  .codex-gutter {
+    display: none;
+  }
+
+  .codex-page {
+    padding: 1.1rem 1rem 1rem;
+    border-radius: 8px;
+  }
+
+  .codex-body {
+    font-size: clamp(0.95rem, 3.5vw, 1.12rem);
+    line-height: 1.65;
+  }
+
+  .codex-body p.is-first-para::first-letter {
+    font-size: 2.4rem;
+  }
+
+  .codex-head {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.9rem;
+  }
+
+  .page-turn-btn {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.88rem;
+    min-height: 40px;
+  }
+
+  .reader-progress-bar {
+    padding: 0.6rem 0.9rem;
+    gap: 0.75rem;
+  }
+
+  .progress-track {
+    min-width: 100px;
+  }
+
+  .scan-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  #ia-embed-frame {
+    height: 420px;
+  }
+
+  .marginalia-drawer {
+    padding: 1rem;
+  }
+
+  #marginalia-input {
+    min-height: 220px;
+    font-size: 0.95rem;
+  }
+
+  .marginalia-header h3 {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .reader-toolbar {
+    padding: 0.7rem 0.75rem;
+  }
+
+  .codex-page {
+    padding: 0.9rem 0.8rem 0.8rem;
+  }
+
+  .codex-body {
+    font-size: 0.92rem;
+  }
+
+  #ia-embed-frame {
+    height: 320px;
+  }
+}
